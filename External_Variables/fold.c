@@ -58,6 +58,7 @@ void fold(void) {
   char curr_char;
   int j;
   int stop_index = 0;
+  int consecutive_blanks = 0;
 
   for (j = 0; j < array_size; ++j) {
     ++line_counter;
@@ -66,8 +67,20 @@ void fold(void) {
 
     if (line_counter == 40 && longest[j] == ' ') {
       printf("If activated\n");
-      longest[j] = '\n';
-      line_counter = 0;
+      int curr_ind = j;
+      while (longest[curr_ind] == ' ') {
+        ++consecutive_blanks;
+        ++curr_ind;
+      }
+      if (consecutive_blanks <= 1) {
+        longest[j] = '\n';
+        line_counter = 0;
+      } else {
+        longest[j + consecutive_blanks] = '\n';
+        line_counter = 0;
+        consecutive_blanks = 0;
+        j = j + consecutive_blanks;
+      }
     } else if (line_counter == 40 && longest[j] != ' ') {
       printf("Else activated\n");
       if (array_size > 41) {
