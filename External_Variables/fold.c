@@ -56,22 +56,23 @@ void fold(void) {
   int hasBlank = 0;
   char next_char;
   char curr_char;
+  int j;
+  int stop_index = 0;
 
-  printf("Array size: %d\n", array_size);
-
-  for (int j = 0; j < array_size; ++j) {
+  for (j = 0; j < array_size; ++j) {
     ++line_counter;
-
+    printf("J: %d\n", j);
     printf("Line counter: %d\n", line_counter);
-    printf("Array size: %d\n", array_size);
-    printf("Index at the start: %d\n", j);
+
     if (line_counter == 40 && longest[j] == ' ') {
+      printf("If activated\n");
       longest[j] = '\n';
       line_counter = 0;
     } else if (line_counter == 40 && longest[j] != ' ') {
+      printf("Else activated\n");
       if (array_size > 41) {
         int index = j;
-        while (longest[index] != ' ') {
+        while (index != stop_index) {
           if (longest[index + 1] == ' ') {
             ++index;
             hasBlank = 1;
@@ -82,25 +83,30 @@ void fold(void) {
           }
           --index;
         }
+        printf("Stop index: %d\n", stop_index);
+        printf("Has Blank: %d\n", hasBlank);
         if (hasBlank == 1) {
           longest[index] = '\n';
           line_counter = 0;
+          stop_index = index + 1;
+          j = index;
+          printf("Stop: %d\n", stop_index);
         } else if (hasBlank == 0) {
           printf("Has Blanks: %d\n", hasBlank);
-          curr_char = longest[j];
-          for (int n = index; n < array_size; n++) {
+          curr_char = longest[j + 1];
+          for (int n = j + 1; n < array_size; n++) {
             next_char = longest[n + 1];
             longest[n + 1] = curr_char;
-            printf("Current character: %c\n", curr_char);
             curr_char = next_char;
-            printf("N index: %d\n", n);
-            printf("Next character: %c\n", next_char);
           }
-          longest[index] = '\n';
+          longest[j + 1] = '\n';
           line_counter = 0;
+          stop_index = j + 2;
+          ++j;
         }
+        printf("New J: %d\n", j);
       }
+      hasBlank = 0;
     }
-    printf("Index: %d\n", j);
   }
 }
